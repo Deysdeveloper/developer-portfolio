@@ -8,6 +8,7 @@ type FormData = {
   email:   string
   budget:  string
   message: string
+  _honey:  string
 }
 
 type Errors = Partial<Record<keyof FormData, string>>
@@ -22,7 +23,7 @@ const BUDGET_OPTIONS = [
 
 export default function Contact() {
   const ref = useRef<HTMLElement>(null)
-  const [form, setForm]       = useState<FormData>({ name: '', email: '', budget: '', message: '' })
+  const [form, setForm]       = useState<FormData>({ name: '', email: '', budget: '', message: '', _honey: '' })
   const [errors, setErrors]   = useState<Errors>({})
   const [sending, setSending] = useState(false)
   const [success, setSuccess] = useState(false)
@@ -43,7 +44,7 @@ export default function Contact() {
     const e: Errors = {}
     if (!form.name.trim())    e.name    = 'Name is required'
     if (!form.email.trim())   e.email   = 'Email is required'
-    else if (!/\S+@\S+\.\S+/.test(form.email)) e.email = 'Enter a valid email'
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) e.email = 'Enter a valid email'
     if (!form.message.trim()) e.message = 'Message is required'
     setErrors(e)
     return Object.keys(e).length === 0
@@ -56,38 +57,62 @@ export default function Contact() {
     setApiError('')
 
     try {
-      const key = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY
-
-      if (!key || key.includes('YOUR_WEB3FORMS')) {
-        await new Promise((r) => setTimeout(r, 800))
-        setSuccess(true)
-        setForm({ name: '', email: '', budget: '', message: '' })
-        setSending(false)
-        return
-      }
-
-      const res = await fetch('https://api.web3forms.com/submit', {
+      // 1. Send via our Next.js API route (Gmail SMTP / Web3Forms)
+      const res = await fetch('/api/contact', {
         method:  'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          access_key: key,
-          name:       form.name,
-          email:      form.email,
-          budget:     form.budget,
-          message:    form.message,
-          subject:    `New enquiry from ${form.name} — TwinStack`,
+          name:    form.name,
+          email:   form.email,
+          budget:  form.budget,
+          message: form.message,
+          _honey:  form._honey,
         }),
       })
 
       const data = await res.json()
-      if (data.success) {
+
+      if (res.ok && data.success) {
         setSuccess(true)
-        setForm({ name: '', email: '', budget: '', message: '' })
-      } else {
-        setApiError('Something went wrong. Please reach out via LinkedIn.')
+        setForm({ name: '', email: '', budget: '', message: '', _honey: '' })
+        return
       }
+
+      // 2. Zero-config browser fallback via FormSubmit -> twinstackagency@gmail.com
+      if (data.fallback === 'formsubmit') {
+        const target = data.target || siteConfig.email
+        const fsRes = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(target)}`, {
+          method:  'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({
+            name:      form.name,
+            email:     form.email,
+            budget:    form.budget || 'Not specified',
+            message:   form.message,
+            _subject:  `New Project Query from ${form.name} — TwinStack`,
+            _replyto:  form.email,
+            _template: 'table',
+            _captcha:  'false',
+          }),
+        })
+
+        const fsData = await fsRes.json()
+        if (fsRes.ok && (fsData.success === true || fsData.success === 'true')) {
+          setSuccess(true)
+          setForm({ name: '', email: '', budget: '', message: '', _honey: '' })
+          return
+        }
+
+        setApiError(
+          fsData.message ||
+          `Could not send automatically right now. Please email us directly at ${siteConfig.email}.`
+        )
+        return
+      }
+
+      setApiError(data.error || `Something went wrong. Please email us at ${siteConfig.email}.`)
     } catch {
-      setApiError('Network error. Please try again.')
+      setApiError(`Network error. Please try again or email ${siteConfig.email} directly.`)
     } finally {
       setSending(false)
     }
@@ -95,28 +120,32 @@ export default function Contact() {
 
   const directLinks = [
     {
+      icon:  'mail',
+      label: 'Email · Direct Inbox',
+      value: siteConfig.email,
+      href:  `mailto:${siteConfig.email}`,
+      external: false,
+    },
+    {
       icon:  'linkedin',
       label: 'LinkedIn · Android & Health Tech',
       value: 'Message Debojyoti on LinkedIn',
       href:  siteConfig.teamLinks.debojyoti.linkedin,
+      external: true,
     },
     {
       icon:  'linkedin',
       label: 'LinkedIn · Full-Stack & AI/NLP',
       value: 'Message Kshitij on LinkedIn',
       href:  siteConfig.teamLinks.kshitij.linkedin,
+      external: true,
     },
     {
       icon:  'github',
-      label: 'GitHub · Debojyoti Dey',
+      label: 'GitHub · Debojyoti & Kshitij',
       value: 'github.com/Deysdeveloper',
       href:  siteConfig.teamLinks.debojyoti.github,
-    },
-    {
-      icon:  'github',
-      label: 'GitHub · Kshitij Dixit',
-      value: 'github.com/kshitijdixit23',
-      href:  siteConfig.teamLinks.kshitij.github,
+      external: true,
     },
   ]
 
@@ -139,7 +168,11 @@ export default function Contact() {
               Have a product to build?
             </h2>
             <p className="font-inter text-[18px] leading-[28px]" style={{ color: 'var(--text-muted)' }}>
-              Tell us what you need and which of us fits best. We will reply with an approach and a timeline.
+              Tell us what you need and which of us fits best. Queries go directly to{' '}
+              <a href={`mailto:${siteConfig.email}`} className="text-blue-500 hover:underline font-medium">
+                {siteConfig.email}
+              </a>
+              , and we&apos;ll reply with an approach and timeline.
             </p>
           </div>
 
@@ -148,8 +181,8 @@ export default function Contact() {
               <a
                 key={c.value}
                 href={c.href}
-                target="_blank"
-                rel="noopener noreferrer"
+                target={c.external ? '_blank' : undefined}
+                rel={c.external ? 'noopener noreferrer' : undefined}
                 className="flex items-center gap-4 p-4 rounded-xl border hover:border-blue-500 transition-colors group"
                 style={{ backgroundColor: 'var(--bg-card)', borderColor: 'var(--border-color)' }}
               >
@@ -179,7 +212,7 @@ export default function Contact() {
               </div>
               <h3 className="font-grotesk text-[22px] font-semibold" style={{ color: 'var(--text-primary)' }}>Message sent!</h3>
               <p className="font-inter text-[16px]" style={{ color: 'var(--text-muted)' }}>
-                We&apos;ll reply with an approach and timeline shortly.
+                Your query has been sent to <span className="font-medium" style={{ color: 'var(--text-primary)' }}>{siteConfig.email}</span>. We&apos;ll reply with an approach and timeline shortly.
               </p>
               <button
                 onClick={() => setSuccess(false)}
@@ -190,6 +223,18 @@ export default function Contact() {
             </div>
           ) : (
             <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-5">
+              {/* Honeypot anti-spam field */}
+              <input
+                type="text"
+                name="_honey"
+                tabIndex={-1}
+                autoComplete="off"
+                value={form._honey}
+                onChange={(e) => setForm((p) => ({ ...p, _honey: e.target.value }))}
+                className="hidden"
+                aria-hidden="true"
+              />
+
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 <div className="flex flex-col gap-1.5">
                   <label className="font-grotesk text-[14px] font-semibold tracking-[0.04em]" style={{ color: 'var(--text-primary)' }} htmlFor="name">
@@ -271,7 +316,14 @@ export default function Contact() {
                 {errors.message && <p className="font-inter text-[13px] text-red-500">{errors.message}</p>}
               </div>
 
-              {apiError && <p className="font-inter text-[13px] text-red-500">{apiError}</p>}
+              {apiError && (
+                <div className="p-3 rounded-lg border border-red-500/40 bg-red-500/10 font-inter text-[13px] text-red-400">
+                  {apiError}{' '}
+                  <a href={`mailto:${siteConfig.email}`} className="underline font-semibold">
+                    Open email app
+                  </a>
+                </div>
+              )}
 
               <button
                 type="submit"
@@ -299,6 +351,7 @@ export default function Contact() {
 
 function ContactIcon({ name }: { name: string }) {
   switch (name) {
+    case 'mail':     return <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
     case 'linkedin': return <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
     case 'github':   return <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
     default:         return null

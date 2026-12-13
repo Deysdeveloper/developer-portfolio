@@ -22,6 +22,7 @@ export const siteConfig = {
   tagline: 'Mobile apps and web products, built by two developers.',
   description:
     'TwinStack is a two-developer team in Bengaluru. Debojyoti builds native Android apps and health-tech products. Kshitij builds full-stack web platforms and AI-powered dashboards. Both of us talk to clients directly, so you get a clear plan and a working release.',
+  email:    'twinstackagency@gmail.com',
   location: 'Bengaluru, India',
   availability: '✦ Available for Projects • Bengaluru, India',
   teamLinks: {
