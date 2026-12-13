@@ -27,21 +27,22 @@ const jetbrainsMono = JetBrains_Mono({
 
 /* ─── SEO metadata ───────────────────────────────────────────── */
 export const metadata: Metadata = {
-  title: 'TwinStack — Full-Stack Development Agency',
+  title: 'TwinStack — Mobile, Web and AI Development',
   description:
-    'Two senior engineers crafting high-performance websites & mobile apps from concept to launch. Zero agency bloat, 100% direct collaboration.',
+    'TwinStack is a two-developer team in Bengaluru. Debojyoti Dey builds native Android apps & health-tech products. Kshitij Dixit builds full-stack web platforms & AI-powered dashboards.',
   metadataBase: new URL('https://twinstack.dev'),
   openGraph: {
-    title: 'TwinStack — Full-Stack Development Agency',
+    title: 'TwinStack — Mobile, Web and AI Development',
     description:
-      'Two senior engineers. High-performance digital products. Zero agency bloat.',
+      'Two developers in Bengaluru building native Android apps, full-stack web platforms, and AI-powered products.',
     type: 'website',
     siteName: 'TwinStack',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'TwinStack — Full-Stack Development Agency',
-    description: 'Two senior engineers. High-performance digital products. Zero agency bloat.',
+    title: 'TwinStack — Mobile, Web and AI Development',
+    description:
+      'Two developers in Bengaluru building native Android apps, full-stack web platforms, and AI-powered products.',
   },
 }
 

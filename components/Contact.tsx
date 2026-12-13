@@ -56,13 +56,9 @@ export default function Contact() {
     setApiError('')
 
     try {
-      // ── Web3Forms integration ──────────────────────────────────
-      // 1. Get a free key at https://web3forms.com/
-      // 2. Add NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY=your_key to .env.local
       const key = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY
 
       if (!key || key.includes('YOUR_WEB3FORMS')) {
-        // Dev/demo mode: simulate success without a real key
         await new Promise((r) => setTimeout(r, 800))
         setSuccess(true)
         setForm({ name: '', email: '', budget: '', message: '' })
@@ -88,7 +84,7 @@ export default function Contact() {
         setSuccess(true)
         setForm({ name: '', email: '', budget: '', message: '' })
       } else {
-        setApiError('Something went wrong. Please try emailing us directly.')
+        setApiError('Something went wrong. Please reach out via LinkedIn.')
       }
     } catch {
       setApiError('Network error. Please try again.')
@@ -96,6 +92,33 @@ export default function Contact() {
       setSending(false)
     }
   }
+
+  const directLinks = [
+    {
+      icon:  'linkedin',
+      label: 'LinkedIn · Android & Health Tech',
+      value: 'Message Debojyoti on LinkedIn',
+      href:  siteConfig.teamLinks.debojyoti.linkedin,
+    },
+    {
+      icon:  'linkedin',
+      label: 'LinkedIn · Full-Stack & AI/NLP',
+      value: 'Message Kshitij on LinkedIn',
+      href:  siteConfig.teamLinks.kshitij.linkedin,
+    },
+    {
+      icon:  'github',
+      label: 'GitHub · Debojyoti Dey',
+      value: 'github.com/Deysdeveloper',
+      href:  siteConfig.teamLinks.debojyoti.github,
+    },
+    {
+      icon:  'github',
+      label: 'GitHub · Kshitij Dixit',
+      value: 'github.com/kshitijdixit23',
+      href:  siteConfig.teamLinks.kshitij.github,
+    },
+  ]
 
   return (
     <section
@@ -110,25 +133,23 @@ export default function Contact() {
           <div className="flex flex-col gap-3">
             <div className="inline-flex items-center gap-2 text-blue-500 font-grotesk text-[14px] font-semibold tracking-[0.04em] uppercase">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-              <span>Get in Touch</span>
+              <span>Get in Touch · {siteConfig.location}</span>
             </div>
             <h2 className="font-grotesk text-[40px] font-bold tracking-[-0.025em] leading-[48px]" style={{ color: 'var(--text-primary)' }}>
-              Let&apos;s build something great
+              Have a product to build?
             </h2>
             <p className="font-inter text-[18px] leading-[28px]" style={{ color: 'var(--text-muted)' }}>
-              Tell us about your project. We&apos;ll get back to you within one business day with a no-obligation scoping call.
+              Tell us what you need and which of us fits best. We will reply with an approach and a timeline.
             </p>
           </div>
 
           <div className="flex flex-col gap-4">
-            {[
-              { icon: 'mail', label: 'Email', value: siteConfig.email, href: `mailto:${siteConfig.email}` },
-              { icon: 'phone', label: 'Phone', value: siteConfig.phone, href: `tel:${siteConfig.phone}` },
-              { icon: 'location', label: 'Location', value: siteConfig.location, href: '#' },
-            ].map((c) => (
+            {directLinks.map((c) => (
               <a
-                key={c.label}
+                key={c.value}
                 href={c.href}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="flex items-center gap-4 p-4 rounded-xl border hover:border-blue-500 transition-colors group"
                 style={{ backgroundColor: 'var(--bg-card)', borderColor: 'var(--border-color)' }}
               >
@@ -158,7 +179,7 @@ export default function Contact() {
               </div>
               <h3 className="font-grotesk text-[22px] font-semibold" style={{ color: 'var(--text-primary)' }}>Message sent!</h3>
               <p className="font-inter text-[16px]" style={{ color: 'var(--text-muted)' }}>
-                We&apos;ll be in touch within one business day.
+                We&apos;ll reply with an approach and timeline shortly.
               </p>
               <button
                 onClick={() => setSuccess(false)}
@@ -170,7 +191,6 @@ export default function Contact() {
           ) : (
             <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-5">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                {/* Name */}
                 <div className="flex flex-col gap-1.5">
                   <label className="font-grotesk text-[14px] font-semibold tracking-[0.04em]" style={{ color: 'var(--text-primary)' }} htmlFor="name">
                     Your Name
@@ -192,7 +212,6 @@ export default function Contact() {
                   {errors.name && <p className="font-inter text-[13px] text-red-500">{errors.name}</p>}
                 </div>
 
-                {/* Email */}
                 <div className="flex flex-col gap-1.5">
                   <label className="font-grotesk text-[14px] font-semibold tracking-[0.04em]" style={{ color: 'var(--text-primary)' }} htmlFor="email">
                     Email Address
@@ -215,7 +234,6 @@ export default function Contact() {
                 </div>
               </div>
 
-              {/* Budget select */}
               <div className="flex flex-col gap-1.5">
                 <label className="font-grotesk text-[14px] font-semibold tracking-[0.04em]" style={{ color: 'var(--text-primary)' }} htmlFor="budget">
                   Budget range <span className="font-normal" style={{ color: 'var(--text-subtle)' }}>(optional)</span>
@@ -232,7 +250,6 @@ export default function Contact() {
                 </select>
               </div>
 
-              {/* Message */}
               <div className="flex flex-col gap-1.5">
                 <label className="font-grotesk text-[14px] font-semibold tracking-[0.04em]" style={{ color: 'var(--text-primary)' }} htmlFor="message">
                   Tell us about your project
@@ -282,9 +299,8 @@ export default function Contact() {
 
 function ContactIcon({ name }: { name: string }) {
   switch (name) {
-    case 'mail':     return <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-    case 'phone':    return <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.42 2 2 0 0 1 3.59 1.25h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-    case 'location': return <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-    default: return null
+    case 'linkedin': return <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+    case 'github':   return <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+    default:         return null
   }
 }

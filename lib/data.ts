@@ -15,24 +15,27 @@ import {
 } from 'react-icons/si'
 
 // ─── SITE DATA ───────────────────────────────────────────────────────────────
-// Edit all text, links, and content here. This is the single source of truth
-// for every string, project, service, team member and pricing tier on the site.
+// Single source of truth for TwinStack Agency (Debojyoti Dey & Kshitij Dixit).
 
 export const siteConfig = {
   name:    'TwinStack',
-  tagline: 'We build fast, beautiful websites & mobile apps for your business',
+  tagline: 'Mobile apps and web products, built by two developers.',
   description:
-    'Two senior engineers crafting high-performance digital products from concept to launch. Zero agency bloat, 100% direct collaboration.',
-  email:   'hello@twinstack.dev',   // TODO: replace with your email
-  phone:   '+91 98765 43210',        // TODO: replace with your phone
-  location: 'Bangalore, India',
-  social: {
-    twitter:  'https://twitter.com/twinstack',   // TODO
-    github:   'https://github.com/twinstack',    // TODO
-    linkedin: 'https://linkedin.com/company/twinstack', // TODO
-    dribbble: 'https://dribbble.com/twinstack',  // TODO
+    'TwinStack is a two-developer team in Bengaluru. Debojyoti builds native Android apps and health-tech products. Kshitij builds full-stack web platforms and AI-powered dashboards. Both of us talk to clients directly, so you get a clear plan and a working release.',
+  location: 'Bengaluru, India',
+  availability: '✦ Available for Projects • Bengaluru, India',
+  teamLinks: {
+    debojyoti: {
+      name: 'Debojyoti Dey',
+      linkedin: 'https://www.linkedin.com/in/debojyoti-dey1410/',
+      github: 'https://github.com/Deysdeveloper',
+    },
+    kshitij: {
+      name: 'Kshitij Dixit',
+      linkedin: 'https://www.linkedin.com/in/kshitij-dixit-426461250/',
+      github: 'https://github.com/kshitijdixit23',
+    },
   },
-  availability: '✦ Available for Q2 & Q3 Projects • Boutique Studio',
 }
 
 // ─── Navbar links ─────────────────────────────────────────────────────────────
@@ -47,9 +50,9 @@ export const navLinks = [
 
 // ─── Hero metrics ─────────────────────────────────────────────────────────────
 export const heroMetrics = [
-  { icon: 'verified', label: '45+ Products Shipped' },
-  { icon: 'bolt',     label: '99.8% On-Time Delivery' },
-  { icon: 'star',     label: '★ 5.0 Rating on Clutch' },
+  { icon: 'verified', label: '15+ Client Meetings Handled' },
+  { icon: 'bolt',     label: '1 App Live on Google Play' },
+  { icon: 'star',     label: 'Android · Web · AI/NLP' },
 ]
 
 // ─── Services ─────────────────────────────────────────────────────────────────
@@ -59,113 +62,253 @@ export const services = [
     icon:        'language',
     iconColor:   'text-blue-500',
     iconBg:      'bg-blue-500/20',
-    title:       'Website Development',
+    title:       'Full-Stack Web Development',
     description:
-      'Lightning-fast, responsive web apps and Jamstack marketing sites engineered for conversion and SEO.',
-    tags:        [{ label: 'Next.js', color: 'text-blue-500' }, { label: 'Tailwind', color: 'text-blue-500' }, { label: 'TypeScript', color: 'text-blue-500' }],
+      'MERN-stack platforms, corporate & government websites, and AI-powered dashboards built with industry-standard architecture.',
+    tags:        [
+      { label: 'Next.js', color: 'text-blue-500' },
+      { label: 'React', color: 'text-blue-500' },
+      { label: 'Node.js', color: 'text-blue-500' },
+    ],
   },
   {
     id:          'android',
     icon:        'android',
     iconColor:   'text-indigo-400',
     iconBg:      'bg-indigo-500/20',
-    title:       'Android App Development',
+    title:       'Native Android Development',
     description:
-      'Native and multiplatform mobile applications built with Kotlin and Jetpack Compose for fluid 60fps UX.',
-    tags:        [{ label: 'Kotlin', color: 'text-indigo-400' }, { label: 'Compose', color: 'text-indigo-400' }, { label: 'Android SDK', color: 'text-indigo-400' }],
+      'Offline-first Android apps built with Kotlin, Jetpack Compose, Room, and MVVM architecture for fluid 60fps UX.',
+    tags:        [
+      { label: 'Kotlin', color: 'text-indigo-400' },
+      { label: 'Jetpack Compose', color: 'text-indigo-400' },
+      { label: 'MVVM', color: 'text-indigo-400' },
+    ],
   },
   {
-    id:          'design',
+    id:          'ai',
     icon:        'design_services',
     iconColor:   'text-purple-400',
     iconBg:      'bg-purple-500/20',
-    title:       'UI/UX Design',
+    title:       'Health Tech & AI/NLP',
     description:
-      'Pixel-perfect wireframes, design systems, and delightful micro-interactions built for user retention.',
-    tags:        [{ label: 'Figma', color: 'text-purple-400' }, { label: 'Design Systems', color: 'text-purple-400' }, { label: 'Prototypes', color: 'text-purple-400' }],
+      'From on-device TensorFlow Lite anomaly detection and Health Connect to Python NLP and generative AI features.',
+    tags:        [
+      { label: 'TensorFlow Lite', color: 'text-purple-400' },
+      { label: 'Python & NLP', color: 'text-purple-400' },
+      { label: 'Generative AI', color: 'text-purple-400' },
+    ],
   },
   {
-    id:          'maintenance',
+    id:          'delivery',
     icon:        'security',
     iconColor:   'text-blue-500',
     iconBg:      'bg-blue-500/20',
-    title:       'Maintenance & Support',
+    title:       'Direct Client Delivery',
     description:
-      'Proactive security patches, performance audits, uptime monitoring, and continuous feature delivery.',
-    tags:        [{ label: 'CI/CD', color: 'text-blue-500' }, { label: 'Monitoring', color: 'text-blue-500' }, { label: '24/7 SLA', color: 'text-blue-500' }],
+      'You talk straight to the developers writing your code. Clear scoping, transparent updates, and clean maintainable handoffs.',
+    tags:        [
+      { label: 'Firebase', color: 'text-blue-500' },
+      { label: 'MongoDB', color: 'text-blue-500' },
+      { label: 'React Native', color: 'text-blue-500' },
+    ],
   },
 ]
 
 // ─── Portfolio projects ───────────────────────────────────────────────────────
-export const projects = [
+export interface ProjectItem {
+  id:          string
+  category:    ('web' | 'mobile' | 'design')[]
+  author:      string
+  badge:       string
+  badgeColor:  string
+  blobColor:   string
+  metric:      { label: string; value: string }
+  title:       string
+  description: string
+  highlights?: string[]
+  tags:        { label: string; color: string }[]
+  link?:       { label: string; href: string }
+}
+
+export const projects: ProjectItem[] = [
   {
-    id:          'finpulse',
-    category:    ['web', 'mobile'],
-    badge:       'FINTECH 2.0',
-    badgeColor:  'text-blue-500',
-    blobColor:   'bg-blue-500/20',
-    metric:      { label: 'Total Transacted', value: '$42.8M' },
-    title:       'FinPulse — Fintech Dashboard & Mobile App',
-    description: 'Scaled to 120,000 active users with 4.9★ rating and sub-second transaction times.',
-    tags:        [
-      { label: 'Next.js',    color: 'text-blue-500'  },
-      { label: 'TypeScript', color: 'text-blue-500'  },
-      { label: 'Kotlin',     color: 'text-indigo-400'},
-      { label: 'Tailwind',   color: 'text-[--tag-text]' },
+    id:          'daily-voice-journal',
+    category:    ['mobile', 'design'],
+    author:      'Debojyoti Dey',
+    badge:       'Live on Google Play',
+    badgeColor:  'text-emerald-400',
+    blobColor:   'bg-teal-500/20',
+    metric:      { label: 'Privacy & Storage', value: '100% Offline' },
+    title:       'Daily Voice Journal',
+    description:
+      'A voice journaling app that works fully offline and needs no login, so every recording stays private on the phone.',
+    highlights: [
+      'One-tap recording with a real-time waveform',
+      'Notes sorted automatically into Today, Yesterday and Older',
+      'Full playback controls, sharing and dark mode',
     ],
-    // TODO: replace placeholder with real project image
-    image:       null,
+    tags: [
+      { label: 'Kotlin',          color: 'text-indigo-400' },
+      { label: 'Jetpack Compose', color: 'text-indigo-400' },
+      { label: 'Room',            color: 'text-blue-500'   },
+      { label: 'MediaRecorder',   color: 'text-teal-400'   },
+      { label: 'MVVM',            color: 'text-purple-400' },
+    ],
+    link: {
+      label: 'View on Google Play',
+      href:  'https://play.google.com/store/apps/details?id=com.Deysdeveloper.dailyvoicejournalapp',
+    },
   },
   {
-    id:          'aura',
-    category:    ['mobile', 'design'],
-    badge:       'HEALTH & IOT',
+    id:          'chartwell-inc',
+    category:    ['web', 'design'],
+    author:      'Kshitij Dixit',
+    badge:       'Website for a Government of Guyana project',
     badgeColor:  'text-indigo-400',
     blobColor:   'bg-indigo-500/20',
-    metric:      { label: 'Sleep Quality Index', value: '98%' },
-    title:       'Aura Health — Smart Wellness Companion',
-    description: 'Featured on Google Play with 85% day-30 user retention and instant sync.',
-    tags:        [
-      { label: 'Kotlin',         color: 'text-indigo-400'},
-      { label: 'Jetpack Compose',color: 'text-indigo-400'},
-      { label: 'Firebase',       color: 'text-blue-500'  },
-      { label: 'Figma',          color: 'text-purple-400'},
+    metric:      { label: 'Project Scope', value: 'Multi-Page Web' },
+    title:       'Chartwell Inc. Website',
+    description:
+      'A multi-page website for Chartwell Inc., a Guyana-focused investment and development company connecting international partners with opportunities in infrastructure, energy, healthcare and education. Built in JavaScript for the Government of Guyana.',
+    tags: [
+      { label: 'JavaScript',        color: 'text-blue-500'   },
+      { label: 'HTML and CSS',      color: 'text-indigo-400' },
+      { label: 'Responsive design', color: 'text-purple-400' },
     ],
-    image: null,
+    link: {
+      label: 'Visit the website',
+      href:  'https://democracyguyana.com/chartwell-inc/',
+    },
   },
   {
-    id:          'sphere',
-    category:    ['web'],
-    badge:       'B2B LOGISTICS',
+    id:          'healium-intelliscan',
+    category:    ['mobile'],
+    author:      'Debojyoti Dey',
+    badge:       'Client project, in development',
     badgeColor:  'text-blue-500',
     blobColor:   'bg-blue-500/20',
-    metric:      { label: 'Fleet Dispatch Latency', value: '-42%' },
-    title:       'Sphere Logistics — B2B Fleet Management',
-    description: 'Reduced dispatch latency by 42% for a nationwide transport network.',
-    tags:        [
-      { label: 'React',      color: 'text-blue-500'  },
-      { label: 'Node.js',    color: 'text-indigo-400'},
-      { label: 'PostgreSQL', color: 'text-purple-400'},
-      { label: 'Redis',      color: 'text-blue-500'  },
+    metric:      { label: 'Engagement', value: 'Client Pitched' },
+    title:       'Healium Intelliscan App',
+    description:
+      'A mobile app Debojyoti is building for a client he pitched and won himself, currently in active development.',
+    tags: [
+      { label: 'Android',         color: 'text-indigo-400' },
+      { label: 'Client delivery', color: 'text-blue-500'   },
     ],
-    image: null,
   },
   {
-    id:          'orion',
-    category:    ['design', 'web'],
-    badge:       'SAAS PLATFORM',
+    id:          'vitasense',
+    category:    ['mobile'],
+    author:      'Debojyoti Dey',
+    badge:       'Health tech',
+    badgeColor:  'text-teal-400',
+    blobColor:   'bg-teal-500/20',
+    metric:      { label: 'On-Device ML', value: 'TensorFlow Lite' },
+    title:       'Chronic Disease Management App (VitaSense)',
+    description:
+      'A health monitoring system that tracks vitals and flags unusual readings early.',
+    highlights: [
+      'Tracks heart rate, blood pressure, SpO₂ and steps through Health Connect',
+      'Machine-learning anomaly detection with severity alerts',
+      'Separate doctor and patient dashboards with live monitoring',
+    ],
+    tags: [
+      { label: 'Kotlin',          color: 'text-indigo-400' },
+      { label: 'Firebase',        color: 'text-amber-500'  },
+      { label: 'TensorFlow Lite', color: 'text-teal-400'   },
+    ],
+    link: {
+      label: 'View VitaSense on GitHub',
+      href:  'https://github.com/Deysdeveloper/VitaSense',
+    },
+  },
+  {
+    id:          'stocksense',
+    category:    ['web'],
+    author:      'Kshitij Dixit',
+    badge:       'In progress',
     badgeColor:  'text-purple-400',
     blobColor:   'bg-purple-500/20',
-    metric:      { label: 'MRR Growth', value: '3.2×' },
-    title:       'Orion SaaS — Analytics Platform Redesign',
-    description: 'Complete product redesign that tripled MRR within 6 months post-launch.',
-    tags:        [
-      { label: 'Figma',      color: 'text-purple-400'},
-      { label: 'React',      color: 'text-blue-500'  },
-      { label: 'Storybook',  color: 'text-purple-400'},
-      { label: 'TypeScript', color: 'text-blue-500'  },
+    metric:      { label: 'NLP Sentiment Accuracy', value: '~75%' },
+    title:       'StockSense: News Sentiment Dashboard',
+    description:
+      'An NLP model trained on a Kaggle finance news dataset that predicts financial news sentiment and outputs a buy or don’t-buy signal with about 75% accuracy, wrapped in a MERN-stack dashboard. Prediction model only, not financial advice.',
+    tags: [
+      { label: 'React',   color: 'text-blue-400'   },
+      { label: 'Node.js', color: 'text-green-500'  },
+      { label: 'MongoDB', color: 'text-emerald-400'},
+      { label: 'Python',  color: 'text-blue-500'   },
+      { label: 'NLP',     color: 'text-purple-400' },
     ],
-    image: null,
+    link: {
+      label: 'View on GitHub',
+      href:  'https://github.com/kshitijdixit23/STOCK-SENSE-A-News-Sentiments-Dashboard',
+    },
+  },
+  {
+    id:          'ev-trip-planner',
+    category:    ['web'],
+    author:      'Kshitij Dixit & Debojyoti Dey',
+    badge:       'Internship project, built together',
+    badgeColor:  'text-blue-400',
+    blobColor:   'bg-blue-500/20',
+    metric:      { label: 'Vision Astra EV Academy', value: 'Full-Stack' },
+    title:       'EV Trip Planner',
+    description:
+      'Built by Kshitij and Debojyoti on both frontend and backend during an internship at Vision Astra EV Academy. Predicts electric car travel range on a given charge, plots it on an open map API, lists nearest charging stations, and compares car models.',
+    tags: [
+      { label: 'Full-stack',       color: 'text-blue-500'   },
+      { label: 'Map API',          color: 'text-indigo-400' },
+      { label: 'Range prediction', color: 'text-teal-400'   },
+      { label: 'EV charging data', color: 'text-purple-400' },
+    ],
+    link: {
+      label: 'View on GitHub',
+      href:  'https://github.com/kshitijdixit23/EvtripPlaner',
+    },
+  },
+  {
+    id:          'easyshop',
+    category:    ['mobile'],
+    author:      'Debojyoti Dey',
+    badge:       'E-commerce',
+    badgeColor:  'text-indigo-400',
+    blobColor:   'bg-indigo-500/20',
+    metric:      { label: 'Auth & Sync', value: 'Firebase' },
+    title:       'EasyShop',
+    description:
+      'A shopping app with sign up, login and product browsing, using Firebase for authentication and data.',
+    tags: [
+      { label: 'Kotlin',          color: 'text-indigo-400' },
+      { label: 'Jetpack Compose', color: 'text-indigo-400' },
+      { label: 'Firebase',        color: 'text-amber-500'  },
+    ],
+    link: {
+      label: 'View on GitHub',
+      href:  'https://github.com/Deysdeveloper/EasyShop',
+    },
+  },
+  {
+    id:          'moodmate',
+    category:    ['mobile', 'design'],
+    author:      'Debojyoti Dey',
+    badge:       'Wellbeing',
+    badgeColor:  'text-purple-400',
+    blobColor:   'bg-purple-500/20',
+    metric:      { label: 'UI Architecture', value: 'Compose' },
+    title:       'MoodMate',
+    description:
+      'An app for tracking mood, writing journal entries and spotting mood trends over time.',
+    tags: [
+      { label: 'Kotlin',          color: 'text-indigo-400' },
+      { label: 'Jetpack Compose', color: 'text-indigo-400' },
+      { label: 'Firebase',        color: 'text-amber-500'  },
+    ],
+    link: {
+      label: 'View on GitHub',
+      href:  'https://github.com/Deysdeveloper/MoodMate',
+    },
   },
 ]
 
@@ -174,30 +317,30 @@ export const processSteps = [
   {
     step:  '01',
     icon:  'lightbulb',
-    title: 'Discovery & Scoping',
+    title: 'You Talk to the Developer',
     description:
-      'We dig into your goals, users, and constraints. A focused kick-off call yields a clear brief, tech spec, and fixed-price quote — no surprises.',
+      'The person who writes your code is the person you speak with, so feedback goes straight to the work with zero agency handoffs.',
   },
   {
     step:  '02',
     icon:  'design_services',
-    title: 'Design & Prototype',
+    title: 'Experienced Client Discovery',
     description:
-      'High-fidelity Figma screens and interactive prototypes. You see and approve every screen before a single line of production code is written.',
+      'Kshitij has handled 15+ client meetings, and Debojyoti pitches and meets clients directly, so requirements are crystal clear before coding.',
   },
   {
     step:  '03',
     icon:  'code',
-    title: 'Engineering Sprint',
+    title: 'Right Tool & Clean Code',
     description:
-      'Agile two-week sprints with weekly demos. Clean, tested code merged to main — you get access to the repo from day one.',
+      'Native Kotlin/MVVM when device performance matters, React Native for cross-platform, and standard MERN conventions on the web.',
   },
   {
     step:  '04',
     icon:  'rocket_launch',
-    title: 'Launch & Handoff',
+    title: 'AI Where It Helps',
     description:
-      'CI/CD pipeline, production deploy, monitoring setup, and a full handoff session. We stay on call for 30 days post-launch.',
+      'From on-device TensorFlow Lite health models to Python NLP and generative AI features, we add intelligence only where it improves the product.',
   },
 ]
 
@@ -288,28 +431,59 @@ export const techStack: TechItem[] = [
 // ─── Team / About ─────────────────────────────────────────────────────────────
 export const team = [
   {
-    name:    'Alex Reeves',  // TODO: replace with your name
-    role:    'Co-founder & Full-Stack Engineer',
-    avatar:  null,           // TODO: replace with /images/alex.jpg
-    bio:     'Led engineering at two YC-backed startups. Obsessed with performance-first architecture and clean, maintainable code.',
-    skills:  ['Next.js', 'TypeScript', 'Go', 'PostgreSQL'],
-    social:  { github: '#', linkedin: '#', twitter: '#' },
+    name:     'Debojyoti Dey',
+    initials: 'DD',
+    accent:   'teal',
+    role:     'Android Developer',
+    bio:      'Builds native apps with Kotlin and Jetpack Compose, using MVVM architecture and Firebase. Has a live app on Google Play and health-tech work that uses on-device machine learning. Pitches and meets clients directly and is currently building the Healium Intelliscan app.',
+    skills:   ['Kotlin', 'Jetpack Compose', 'Firebase', 'Room', 'Retrofit', 'TensorFlow Lite'],
+    social:   {
+      github:   'https://github.com/Deysdeveloper',
+      linkedin: 'https://www.linkedin.com/in/debojyoti-dey1410/',
+    },
   },
   {
-    name:    'Jordan Kim',   // TODO: replace with your name
-    role:    'Co-founder & Mobile Engineer',
-    avatar:  null,
-    bio:     'Ex-Google Android engineer. Shipped apps with 10M+ downloads. Passionate about native UX and smooth 60fps interactions.',
-    skills:  ['Kotlin', 'Jetpack Compose', 'Firebase', 'Figma'],
-    social:  { github: '#', linkedin: '#', twitter: '#' },
+    name:     'Kshitij Dixit',
+    initials: 'KD',
+    accent:   'indigo',
+    role:     'Full-Stack Developer',
+    bio:      'Builds MERN-stack applications using industry-standard development practices. Now expanding into Python, NLP and generative AI to build intelligent, AI-powered products that solve real-world problems. Has handled 15+ client meetings and leads client communication.',
+    skills:   ['React', 'Next.js', 'Node.js', 'Express', 'MongoDB', 'React Native', 'Python', 'NLP', 'Generative AI'],
+    social:   {
+      github:   'https://github.com/kshitijdixit23',
+      linkedin: 'https://www.linkedin.com/in/kshitij-dixit-426461250/',
+    },
   },
 ]
 
 export const aboutStats = [
-  { value: '45+', label: 'Products Shipped'   },
-  { value: '5★',  label: 'Clutch Rating'       },
-  { value: '4yr', label: 'Industry Experience' },
-  { value: '99%', label: 'On-Time Delivery'    },
+  { value: '15+', label: 'Client meetings handled' },
+  { value: '1',   label: 'App live on Google Play' },
+  { value: '2',   label: 'Products in active development' },
+  { value: '1',   label: 'Website built for a Guyana government project' },
+]
+
+export const domains = [
+  {
+    title:       'Native Android',
+    description: 'Offline-first apps, media recording and playback, local databases and clean MVVM structure.',
+    lead:        'Debojyoti Dey',
+  },
+  {
+    title:       'Health tech and AI',
+    description: 'Vitals tracking, Health Connect integration, doctor and patient roles, and on-device anomaly detection.',
+    lead:        'Debojyoti Dey',
+  },
+  {
+    title:       'Government and corporate web',
+    description: 'JavaScript websites for organisations, including work on a project for the Government of Guyana.',
+    lead:        'Kshitij Dixit',
+  },
+  {
+    title:       'Fintech and NLP',
+    description: 'A news sentiment dashboard for financial markets, using a model trained on a financial dataset.',
+    lead:        'Kshitij Dixit',
+  },
 ]
 
 // ─── Pricing tiers ────────────────────────────────────────────────────────────
@@ -372,10 +546,10 @@ export const pricingTiers = [
 // ─── Footer links ─────────────────────────────────────────────────────────────
 export const footerLinks = {
   services: [
-    { label: 'Website Development', href: '#services' },
-    { label: 'Android Apps',        href: '#services' },
-    { label: 'UI/UX Design',        href: '#services' },
-    { label: 'Maintenance',         href: '#services' },
+    { label: 'Full-Stack Web',    href: '#services' },
+    { label: 'Native Android',    href: '#services' },
+    { label: 'Health Tech & AI',  href: '#services' },
+    { label: 'Client Delivery',   href: '#services' },
   ],
   company: [
     { label: 'Work',    href: '#work'    },
